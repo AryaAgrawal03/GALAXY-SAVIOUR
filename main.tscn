@@ -1,0 +1,596 @@
+[gd_scene format=3 uid="uid://bky3hexiy75pi"]
+
+[ext_resource type="Script" uid="uid://bol2fdtlocl3p" path="res://player.gd" id="1_ig7tw"]
+[ext_resource type="Script" uid="uid://defuq3fq0438f" path="res://main.gd" id="1_kek77"]
+[ext_resource type="Texture2D" uid="uid://b5uf0cxs2yyuo" path="res://Pixel Astronaut Sprite.png" id="3_efxa6"]
+[ext_resource type="Texture2D" uid="uid://cfuuhfs8lxobe" path="res://Neon Ringed Planet Ruins (1).png" id="3_h2yge"]
+[ext_resource type="Texture2D" uid="uid://bcm0y4svpdvdp" path="res://Pixel-Art Blue Crystal Sprite.png" id="4_1bvp3"]
+[ext_resource type="Texture2D" uid="uid://b6gn435rg81q5" path="res://Pixel Astronaut Jumping.png" id="4_dg77c"]
+[ext_resource type="Texture2D" uid="uid://070rmujneqp2" path="res://astronaut_run.png" id="4_efxa6"]
+[ext_resource type="Script" uid="uid://cq4mmhfp5rnx" path="res://crystal.gd" id="4_lquwl"]
+[ext_resource type="Script" uid="uid://u104i0bst8tk" path="res://hud.gd" id="6_7mycd"]
+[ext_resource type="Script" uid="uid://c0apdec68e3xq" path="res://enemy.gd" id="7_5vw27"]
+[ext_resource type="Texture2D" uid="uid://16adp62j48mh" path="res://Purple Pixel Alien Crawler.png" id="7_272bh"]
+[ext_resource type="Texture2D" uid="uid://dfndem0rbyvcy" path="res://Retro Blue and Purple Pixel Spaceship.png" id="10_4c57u"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_0xm2m"]
+size = Vector2(129, 197.5)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2cqfq"]
+atlas = ExtResource("4_dg77c")
+region = Rect2(0, 0, 1254, 1254)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dg77c"]
+atlas = ExtResource("4_efxa6")
+region = Rect2(0, 0, 384, 1024)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ycdy4"]
+atlas = ExtResource("4_efxa6")
+region = Rect2(384, 0, 384, 1024)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_w48qg"]
+atlas = ExtResource("4_efxa6")
+region = Rect2(768, 0, 384, 1024)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vivmo"]
+atlas = ExtResource("4_efxa6")
+region = Rect2(1152, 0, 384, 1024)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_n16mn"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2cqfq")
+}],
+"loop": 1,
+"name": &"jump",
+"speed": 8.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_dg77c")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ycdy4")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_w48qg")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vivmo")
+}],
+"loop": 1,
+"name": &"run",
+"speed": 8.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_n16mn"]
+size = Vector2(8000, 80)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_h2yge"]
+radius = 30.0
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_cgnw1"]
+size = Vector2(35, 35)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_fk1fk"]
+size = Vector2(55, 47.5)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_njkd4"]
+size = Vector2(573.5, 315.5)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_q5fqj"]
+size = Vector2(500, 20)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_4c57u"]
+bg_color = Color(0.08627451, 0.7411765, 0.8784314, 1)
+
+[node name="Main" type="Node2D" unique_id=1121299959]
+script = ExtResource("1_kek77")
+
+[node name="player" type="CharacterBody2D" parent="." unique_id=1411887637]
+position = Vector2(200, 358)
+script = ExtResource("1_ig7tw")
+
+[node name="Sprite2D" type="Sprite2D" parent="player" unique_id=186295857]
+position = Vector2(0, 150)
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("3_efxa6")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="player" unique_id=1543215811]
+position = Vector2(0, 150)
+shape = SubResource("RectangleShape2D_0xm2m")
+
+[node name="Camera2D" type="Camera2D" parent="player" unique_id=661495639]
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="player" unique_id=1696569926]
+visible = false
+position = Vector2(0, 170)
+scale = Vector2(0.35, 0.35)
+sprite_frames = SubResource("SpriteFrames_n16mn")
+animation = &"jump"
+
+[node name="ground" type="StaticBody2D" parent="." unique_id=1358184571]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ground" unique_id=891981227]
+position = Vector2(4000, 720)
+shape = SubResource("RectangleShape2D_n16mn")
+
+[node name="ParallaxBackground" type="ParallaxBackground" parent="." unique_id=836937377]
+
+[node name="ParallaxLayer" type="ParallaxLayer" parent="ParallaxBackground" unique_id=643142917]
+texture_repeat = 2
+motion_mirroring = Vector2(1267, 0)
+
+[node name="Sprite2D" type="Sprite2D" parent="ParallaxBackground/ParallaxLayer" unique_id=673924361]
+z_index = -10
+texture_repeat = 2
+position = Vector2(402, 361)
+scale = Vector2(0.9503589, 0.93642396)
+texture = ExtResource("3_h2yge")
+
+[node name="crystal" type="Area2D" parent="." unique_id=1441484601]
+position = Vector2(7000, 0)
+script = ExtResource("4_lquwl")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="crystal" unique_id=912625414]
+position = Vector2(650, 462)
+shape = SubResource("CircleShape2D_h2yge")
+
+[node name="Sprite2D" type="Sprite2D" parent="crystal" unique_id=637915855]
+position = Vector2(648, 459.00006)
+scale = Vector2(0.1856771, 0.186)
+texture = ExtResource("4_1bvp3")
+
+[node name="crystal2" type="Area2D" parent="." unique_id=1544993328]
+position = Vector2(700, 0)
+script = ExtResource("4_lquwl")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="crystal2" unique_id=616541362]
+position = Vector2(649, 532)
+shape = SubResource("CircleShape2D_h2yge")
+
+[node name="Sprite2D" type="Sprite2D" parent="crystal2" unique_id=1588598595]
+position = Vector2(648, 531)
+scale = Vector2(0.1856771, 0.186)
+texture = ExtResource("4_1bvp3")
+
+[node name="crystal3" type="Area2D" parent="." unique_id=739500243]
+position = Vector2(1400, 0)
+script = ExtResource("4_lquwl")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="crystal3" unique_id=160655468]
+position = Vector2(649, 532)
+shape = SubResource("CircleShape2D_h2yge")
+
+[node name="Sprite2D" type="Sprite2D" parent="crystal3" unique_id=835659818]
+position = Vector2(648, 531)
+scale = Vector2(0.1856771, 0.186)
+texture = ExtResource("4_1bvp3")
+
+[node name="crystal4" type="Area2D" parent="." unique_id=1650354803]
+position = Vector2(2100, 0)
+script = ExtResource("4_lquwl")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="crystal4" unique_id=1154322862]
+position = Vector2(649, 532)
+shape = SubResource("CircleShape2D_h2yge")
+
+[node name="Sprite2D" type="Sprite2D" parent="crystal4" unique_id=512911406]
+position = Vector2(648, 531)
+scale = Vector2(0.1856771, 0.186)
+texture = ExtResource("4_1bvp3")
+
+[node name="crystal5" type="Area2D" parent="." unique_id=1115450013]
+position = Vector2(2800, 0)
+script = ExtResource("4_lquwl")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="crystal5" unique_id=1035842481]
+position = Vector2(648, 592)
+shape = SubResource("CircleShape2D_h2yge")
+
+[node name="Sprite2D" type="Sprite2D" parent="crystal5" unique_id=1385691438]
+position = Vector2(645, 589.00006)
+scale = Vector2(0.1856771, 0.186)
+texture = ExtResource("4_1bvp3")
+
+[node name="crystal6" type="Area2D" parent="." unique_id=1704696646]
+position = Vector2(3500, 0)
+script = ExtResource("4_lquwl")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="crystal6" unique_id=816009874]
+position = Vector2(649, 532)
+shape = SubResource("CircleShape2D_h2yge")
+
+[node name="Sprite2D" type="Sprite2D" parent="crystal6" unique_id=211914690]
+position = Vector2(648, 531)
+scale = Vector2(0.1856771, 0.186)
+texture = ExtResource("4_1bvp3")
+
+[node name="crystal7" type="Area2D" parent="." unique_id=773680934]
+position = Vector2(4200, 0)
+script = ExtResource("4_lquwl")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="crystal7" unique_id=841244634]
+position = Vector2(645, 457)
+shape = SubResource("CircleShape2D_h2yge")
+
+[node name="Sprite2D" type="Sprite2D" parent="crystal7" unique_id=719016475]
+position = Vector2(647, 452.00006)
+scale = Vector2(0.1856771, 0.186)
+texture = ExtResource("4_1bvp3")
+
+[node name="crystal8" type="Area2D" parent="." unique_id=2078116294]
+position = Vector2(4900, 0)
+script = ExtResource("4_lquwl")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="crystal8" unique_id=322898665]
+position = Vector2(649, 532)
+shape = SubResource("CircleShape2D_h2yge")
+
+[node name="Sprite2D" type="Sprite2D" parent="crystal8" unique_id=387107530]
+position = Vector2(648, 531)
+scale = Vector2(0.1856771, 0.186)
+texture = ExtResource("4_1bvp3")
+
+[node name="crystal9" type="Area2D" parent="." unique_id=966852413]
+position = Vector2(5600, 0)
+script = ExtResource("4_lquwl")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="crystal9" unique_id=1154799414]
+position = Vector2(649, 532)
+shape = SubResource("CircleShape2D_h2yge")
+
+[node name="Sprite2D" type="Sprite2D" parent="crystal9" unique_id=2045563555]
+position = Vector2(648, 531)
+scale = Vector2(0.1856771, 0.186)
+texture = ExtResource("4_1bvp3")
+
+[node name="crystal10" type="Area2D" parent="." unique_id=1356846435]
+position = Vector2(6300, 0)
+script = ExtResource("4_lquwl")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="crystal10" unique_id=2055063273]
+position = Vector2(265, 294)
+shape = SubResource("CircleShape2D_h2yge")
+
+[node name="Sprite2D" type="Sprite2D" parent="crystal10" unique_id=1322816626]
+position = Vector2(268, 271)
+scale = Vector2(0.1856771, 0.186)
+texture = ExtResource("4_1bvp3")
+
+[node name="HUD" type="CanvasLayer" parent="." unique_id=896051081]
+script = ExtResource("6_7mycd")
+
+[node name="CrystalPopup" type="Panel" parent="HUD" unique_id=1980286633]
+visible = false
+offset_left = 208.0
+offset_top = 176.0
+offset_right = 1026.0
+offset_bottom = 476.0
+pivot_offset = Vector2(409, 150)
+
+[node name="PopTitle" type="Label" parent="HUD/CrystalPopup" unique_id=1361498990]
+layout_mode = 0
+offset_left = 180.0
+offset_top = 21.0
+offset_right = 631.0
+offset_bottom = 134.0
+theme_override_colors/font_color = Color(1, 0.88235295, 0.47843137, 1)
+theme_override_font_sizes/font_size = 40
+text = "MISSION INCOMPLETE!!
+"
+
+[node name="PopupMessage" type="Label" parent="HUD/CrystalPopup" unique_id=1047099155]
+custom_minimum_size = Vector2(570, 100)
+layout_mode = 0
+offset_left = 31.0
+offset_top = 107.0
+offset_right = 779.0
+offset_bottom = 207.0
+theme_override_font_sizes/font_size = 26
+text = "Collect all 10 energy crystals before boarding the spaceship!"
+horizontal_alignment = 1
+autowrap_mode = 2
+
+[node name="PopupCloseButton" type="Button" parent="HUD/CrystalPopup" unique_id=1602379315]
+layout_mode = 0
+offset_left = 288.0
+offset_top = 203.0
+offset_right = 508.0
+offset_bottom = 253.0
+theme_override_font_sizes/font_size = 24
+text = "GOT IT!"
+
+[node name="CrystalCounter" type="Label" parent="HUD" unique_id=27042676]
+offset_left = 11.0
+offset_top = 35.0
+offset_right = 132.0
+offset_bottom = 78.44827
+theme_override_font_sizes/font_size = 30
+text = "💎 0 / 10"
+
+[node name="LifeCounter" type="Label" parent="HUD" unique_id=1144533983]
+offset_left = 21.0
+offset_top = 106.0
+offset_right = 80.0
+offset_bottom = 149.44827
+theme_override_font_sizes/font_size = 30
+text = "❤️ 5"
+
+[node name="Enemy" type="CharacterBody2D" parent="." unique_id=1053310067]
+position = Vector2(1000, 600)
+script = ExtResource("7_5vw27")
+
+[node name="Sprite2D" type="Sprite2D" parent="Enemy" unique_id=360975027]
+position = Vector2(0, 20)
+scale = Vector2(0.14, 0.14)
+texture = ExtResource("7_272bh")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Enemy" unique_id=1836034990]
+position = Vector2(0, 39)
+shape = SubResource("RectangleShape2D_cgnw1")
+
+[node name="Damage Area" type="Area2D" parent="Enemy" unique_id=1194513342]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Enemy/Damage Area" unique_id=1362859710]
+position = Vector2(0, 17)
+shape = SubResource("RectangleShape2D_fk1fk")
+
+[node name="Enemy2" type="CharacterBody2D" parent="." unique_id=933129191]
+position = Vector2(1600, 600)
+script = ExtResource("7_5vw27")
+
+[node name="Sprite2D" type="Sprite2D" parent="Enemy2" unique_id=640154859]
+position = Vector2(0, 20)
+scale = Vector2(0.14, 0.14)
+texture = ExtResource("7_272bh")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Enemy2" unique_id=1528924283]
+position = Vector2(0, 39)
+shape = SubResource("RectangleShape2D_cgnw1")
+
+[node name="Damage Area" type="Area2D" parent="Enemy2" unique_id=2124760661]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Enemy2/Damage Area" unique_id=1491033274]
+position = Vector2(0, 15)
+shape = SubResource("RectangleShape2D_fk1fk")
+
+[node name="Enemy3" type="CharacterBody2D" parent="." unique_id=878600232]
+position = Vector2(3800, 600)
+script = ExtResource("7_5vw27")
+
+[node name="Sprite2D" type="Sprite2D" parent="Enemy3" unique_id=1887187015]
+position = Vector2(0, 20)
+scale = Vector2(0.14, 0.14)
+texture = ExtResource("7_272bh")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Enemy3" unique_id=1664942594]
+position = Vector2(0, 39)
+shape = SubResource("RectangleShape2D_cgnw1")
+
+[node name="Damage Area" type="Area2D" parent="Enemy3" unique_id=1249081176]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Enemy3/Damage Area" unique_id=1512305961]
+position = Vector2(0, 16)
+shape = SubResource("RectangleShape2D_fk1fk")
+
+[node name="Enemy4" type="CharacterBody2D" parent="." unique_id=537557180]
+position = Vector2(5000, 600)
+script = ExtResource("7_5vw27")
+
+[node name="Sprite2D" type="Sprite2D" parent="Enemy4" unique_id=1926845247]
+position = Vector2(0, 20)
+scale = Vector2(0.14, 0.14)
+texture = ExtResource("7_272bh")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Enemy4" unique_id=451860644]
+position = Vector2(0, 39)
+shape = SubResource("RectangleShape2D_cgnw1")
+
+[node name="Damage Area" type="Area2D" parent="Enemy4" unique_id=2062232195]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Enemy4/Damage Area" unique_id=645874321]
+position = Vector2(0, 16)
+shape = SubResource("RectangleShape2D_fk1fk")
+
+[node name="Enemy5" type="CharacterBody2D" parent="." unique_id=1868970664]
+position = Vector2(5700, 600)
+script = ExtResource("7_5vw27")
+
+[node name="Sprite2D" type="Sprite2D" parent="Enemy5" unique_id=1787088234]
+position = Vector2(760, 24)
+scale = Vector2(0.14, 0.14)
+texture = ExtResource("7_272bh")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Enemy5" unique_id=446527247]
+position = Vector2(758, 40)
+shape = SubResource("RectangleShape2D_cgnw1")
+
+[node name="Damage Area" type="Area2D" parent="Enemy5" unique_id=166011369]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Enemy5/Damage Area" unique_id=1986298085]
+position = Vector2(758, 17)
+shape = SubResource("RectangleShape2D_fk1fk")
+
+[node name="Enemy7" type="CharacterBody2D" parent="." unique_id=1292328220]
+position = Vector2(2000, 600)
+script = ExtResource("7_5vw27")
+
+[node name="Sprite2D" type="Sprite2D" parent="Enemy7" unique_id=1870047928]
+position = Vector2(760, 24)
+scale = Vector2(0.14, 0.14)
+texture = ExtResource("7_272bh")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Enemy7" unique_id=1281051572]
+position = Vector2(758, 40)
+shape = SubResource("RectangleShape2D_cgnw1")
+
+[node name="Damage Area" type="Area2D" parent="Enemy7" unique_id=1003544998]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Enemy7/Damage Area" unique_id=872391792]
+position = Vector2(758, 17)
+shape = SubResource("RectangleShape2D_fk1fk")
+
+[node name="Enemy6" type="CharacterBody2D" parent="." unique_id=874410677]
+position = Vector2(6800, 600)
+script = ExtResource("7_5vw27")
+
+[node name="Sprite2D" type="Sprite2D" parent="Enemy6" unique_id=1548668663]
+position = Vector2(760, 24)
+scale = Vector2(0.14, 0.14)
+texture = ExtResource("7_272bh")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Enemy6" unique_id=41279983]
+position = Vector2(758, 40)
+shape = SubResource("RectangleShape2D_cgnw1")
+
+[node name="Damage Area" type="Area2D" parent="Enemy6" unique_id=91934503]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Enemy6/Damage Area" unique_id=1535677280]
+position = Vector2(758, 17)
+shape = SubResource("RectangleShape2D_fk1fk")
+
+[node name="GameOverScreen" type="CanvasLayer" parent="." unique_id=1002638812]
+process_mode = 3
+visible = false
+
+[node name="ColorRect" type="ColorRect" parent="GameOverScreen" unique_id=1309517651]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.7058824)
+
+[node name="Gameovertitle" type="Label" parent="GameOverScreen/ColorRect" unique_id=406141870]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -378.0
+offset_top = -269.0
+offset_right = 142.0
+offset_bottom = -56.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 50
+text = "                 Gakaxy Collapsed 
+                       YOU LOST!!!
+                      GAME OVER
+"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="RestartButton" type="Button" parent="GameOverScreen/ColorRect" unique_id=1903533766]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -75.0
+offset_top = -25.0
+offset_right = 116.0
+offset_bottom = 25.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "RESTART"
+
+[node name="Label" type="Label" parent="." unique_id=783425517]
+offset_left = 4189.0
+offset_top = 573.0
+offset_right = 4547.0
+offset_bottom = 622.0
+theme_override_font_sizes/font_size = 20
+text = "help:- jump when alien is coming towards you "
+
+[node name="SpaceShip" type="Area2D" parent="." unique_id=1329356533]
+position = Vector2(8400, 1100)
+
+[node name="Sprite2D" type="Sprite2D" parent="SpaceShip" unique_id=2076307220]
+position = Vector2(-130.5002, -337.25)
+scale = Vector2(0.39120212, 0.42353576)
+texture = ExtResource("10_4c57u")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="SpaceShip" unique_id=1931519645]
+position = Vector2(-118.75, -347.75)
+shape = SubResource("RectangleShape2D_njkd4")
+
+[node name="ShipPlatform" type="StaticBody2D" parent="." unique_id=681587896]
+position = Vector2(8400, 1140)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ShipPlatform" unique_id=2112185106]
+position = Vector2(-150, -372)
+shape = SubResource("RectangleShape2D_q5fqj")
+
+[node name="WinScreen" type="CanvasLayer" parent="." unique_id=1078076851]
+process_mode = 3
+visible = false
+
+[node name="ColorRect" type="ColorRect" parent="WinScreen" unique_id=1448163483]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.0627451, 0.050980393, 0.16862746, 1)
+
+[node name="WinTitle" type="Label" parent="WinScreen/ColorRect" unique_id=2105920328]
+layout_mode = 0
+offset_left = 326.0
+offset_top = 243.0
+offset_right = 801.0
+offset_bottom = 380.0
+theme_override_font_sizes/font_size = 48
+text = "MISSION COMPLETE 
+"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="RestartButton" type="Button" parent="WinScreen/ColorRect" unique_id=1289362264]
+layout_mode = 0
+offset_left = 442.0
+offset_top = 419.0
+offset_right = 662.0
+offset_bottom = 479.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_pressed_color = Color(1, 0.88235295, 0.47843137, 1)
+theme_override_colors/font_hover_color = Color(0.39215687, 0.8666667, 0.9607843, 1)
+theme_override_colors/font_hover_pressed_color = Color(0.39215687, 0.8666667, 0.9607843, 1)
+theme_override_styles/normal = SubResource("StyleBoxFlat_4c57u")
+text = "PLAY AGAIN 
+"
+
+[node name="WinSubTitle" type="Label" parent="WinScreen" unique_id=1180550541]
+offset_left = 361.0
+offset_top = 333.0
+offset_right = 761.0
+offset_bottom = 383.0
+theme_override_font_sizes/font_size = 24
+text = "You Saved The GALAXY!"
+horizontal_alignment = 1
+
+[connection signal="body_entered" from="crystal" to="crystal" method="_on_body_entered"]
+[connection signal="body_entered" from="crystal2" to="crystal2" method="_on_body_entered"]
+[connection signal="body_entered" from="crystal3" to="crystal3" method="_on_body_entered"]
+[connection signal="body_entered" from="crystal4" to="crystal4" method="_on_body_entered"]
+[connection signal="body_entered" from="crystal5" to="crystal5" method="_on_body_entered"]
+[connection signal="body_entered" from="crystal6" to="crystal6" method="_on_body_entered"]
+[connection signal="body_entered" from="crystal7" to="crystal7" method="_on_body_entered"]
+[connection signal="body_entered" from="crystal8" to="crystal8" method="_on_body_entered"]
+[connection signal="body_entered" from="crystal9" to="crystal9" method="_on_body_entered"]
+[connection signal="body_entered" from="crystal10" to="crystal10" method="_on_body_entered"]
+[connection signal="pressed" from="HUD/CrystalPopup/PopupCloseButton" to="." method="_on_popup_close_button_pressed"]
+[connection signal="body_entered" from="Enemy/Damage Area" to="Enemy" method="_on_damage_area_body_entered"]
+[connection signal="body_entered" from="Enemy2/Damage Area" to="Enemy2" method="_on_damage_area_body_entered"]
+[connection signal="body_entered" from="Enemy3/Damage Area" to="Enemy3" method="_on_damage_area_body_entered"]
+[connection signal="body_entered" from="Enemy4/Damage Area" to="Enemy4" method="_on_damage_area_body_entered"]
+[connection signal="body_entered" from="Enemy5/Damage Area" to="Enemy5" method="_on_damage_area_body_entered"]
+[connection signal="body_entered" from="Enemy7/Damage Area" to="Enemy7" method="_on_damage_area_body_entered"]
+[connection signal="body_entered" from="Enemy6/Damage Area" to="Enemy6" method="_on_damage_area_body_entered"]
+[connection signal="pressed" from="GameOverScreen/ColorRect/RestartButton" to="." method="_on_restart_button_pressed"]
+[connection signal="body_entered" from="SpaceShip" to="." method="_on_space_ship_body_entered"]
+[connection signal="pressed" from="WinScreen/ColorRect/RestartButton" to="." method="_on_restart_button_pressed"]
