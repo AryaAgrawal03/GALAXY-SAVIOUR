@@ -2,5 +2,5 @@ This Game contains a astronaut running and dodging aliens and the mission is to 
 
 <img width="1470" height="956" alt="Screenshot 2026-12-20 at 4 22 47 PM" src="https://github.com/user-attachments/assets/44453165-d70d-4b1c-b5fa-541a21d18274" />
 there is also a game over screen bruh i am proooooo
-there are 5 lives in total and 10 crystals, for one crystal you have to sacrifice your 1 live 
+there are 4lives in total and 10 crystals, for one crystal you have to sacrifice your 1 live 
 i used background image from itch.io and astronaut and path and crystals and aliens from normal google images no ai generated image is used
